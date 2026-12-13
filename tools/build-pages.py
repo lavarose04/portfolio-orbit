@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 records=json.loads((ROOT/'tools/project-records.json').read_text())
 snapshots=json.loads((ROOT/'tools/page-snapshots.json').read_text())
 manifest=json.loads((ROOT/'media-manifest.js').read_text().removeprefix('window.portfolioMedia=').strip().removesuffix(';'))
-ORIGIN='https://lavarose04.github.io/portfolio/'
+ORIGIN='https://lavarose04.github.io/portfolio-v2/'
 def escaped(value):return html.escape(str(value),quote=True)
 def metadata(markup,title,description,filename,image):
  markup=re.sub(r'<!-- SHARE_META_START -->[\s\S]*?<!-- SHARE_META_END -->\s*','',markup)
