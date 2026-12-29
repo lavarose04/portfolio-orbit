@@ -938,8 +938,7 @@ window.portfolioProjects.push({
     "3D"
   ],
   "tools": [
-    "threejs",
-    "javascript"
+    "codex"
   ],
   "isReal": true,
   "format": "photo",
@@ -1516,8 +1515,7 @@ const projectRecords=[...window.portfolioProjects,...(window.portfolioDraftProje
 const project=projectRecords.find(p=>p.id===projectID||p.aliases?.includes(projectID));
 const detail=document.querySelector('#project-detail');
 const projectTools={
- threejs:{name:'Three.js'},
- javascript:{name:'JavaScript'},
+ codex:{name:'ChatGPT（Codex）'},
  ae:{name:'After Effects'},
  jianying:{image:'jianying',viewBox:'0 0 48 48',width:48,height:48,name:'剪映'},
  ai:{image:'ai',viewBox:'100 100 824 824',width:1024,height:1024,name:'Adobe Illustrator'},

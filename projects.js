@@ -736,8 +736,7 @@ window.portfolioProjects.push({
     "3D"
   ],
   "tools": [
-    "threejs",
-    "javascript"
+    "codex"
   ],
   "isReal": true,
   "format": "photo",

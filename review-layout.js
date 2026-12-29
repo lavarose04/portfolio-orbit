@@ -1,4 +1,37 @@
 (() => {
+  // Match only projects published in both editions.
+  const pairedProjects = new Set([
+    'fangshan-haoshi',
+    'haidian-jiwa',
+    'huangzhuang-dream',
+    'jiwa-gashapon',
+    'lost-property',
+    'poti',
+    'quanying-type',
+    'rolling-days',
+    'spring-equinox',
+    'super-jiwa',
+    'the-seventh-day',
+    'tiangou',
+    'tianshili-cod-sausage',
+    'tranquil-utopia',
+    'united-nations-candidate',
+    'xiaoshajiang-tea',
+    'zhang-chun-xia',
+    'zhang-chun-xia-poster',
+  ]);
+  const projectId = document.querySelector('meta[name="portfolio-project-id"]')?.content;
+  const workPath = pairedProjects.has(projectId) ? 'case-' + projectId + '.html' :
+    document.querySelector('#work-results') ? 'work.html' : '';
+  const note = document.querySelector('.header .header-note');
+  if (note) {
+    const links = document.createElement('div');
+    links.className = 'edition-links';
+    note.replaceWith(links);
+    links.append(note);
+    links.insertAdjacentHTML('beforeend', `<a class="edition-link" href="../portfolio/${workPath}" aria-label="切换到 MY WORK · Switch to MY WORK"><svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M2 2h7v7H2zm9 0h7v7h-7zM2 11h7v7H2zm9 0h7v7h-7z"/></svg>MY WORK<svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 10 10 2M2 2h8v8"/></svg></a>`);
+  }
+
   const motionAllowed = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.querySelector('.hero');
   if (hero) {

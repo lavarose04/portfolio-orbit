@@ -1,3 +1,4 @@
+@import url("./edition.css");
 /* tokens.css */
 :root {
   --page-gutter: clamp(20px, 3vw, 40px);
