@@ -7,6 +7,8 @@ const projectRecords=[...window.portfolioProjects,...(window.portfolioDraftProje
 const project=projectRecords.find(p=>p.id===projectID||p.aliases?.includes(projectID));
 const detail=document.querySelector('#project-detail');
 const projectTools={
+ threejs:{name:'Three.js'},
+ javascript:{name:'JavaScript'},
  ae:{name:'After Effects'},
  jianying:{image:'jianying',viewBox:'0 0 48 48',width:48,height:48,name:'剪映'},
  ai:{image:'ai',viewBox:'100 100 824 824',width:1024,height:1024,name:'Adobe Illustrator'},
@@ -30,6 +32,8 @@ if(!project){
  }else if(project.format==='pending'){
  document.title=`${project.title} — MY Portfolio`;
  detail.innerHTML=`<a class="work-back" href="${window.portfolioProjectHref('haidian-jiwa')}">←︎ 返回海淀鸡娃</a><div class="detail-heading"><div><h1>${project.title}</h1></div></div><p class="detail-note">作品内容待补充。</p>`;
+ }else if(project.id==='rolling-days'){
+ window.renderRollingDays(detail,project);
  }else if(project.id==='lost-property'){
  document.title=`${project.title} — MY Portfolio`;
  detail.classList.add('photo-project-detail','lost-property-detail');

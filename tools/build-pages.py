@@ -38,6 +38,8 @@ for record in records:
   source=next((x['src'] for x in record.get('graduationImages',[]) if x.get('src','').endswith(('.png','.jpg','.webp'))),'icon-512.png')
  share=f'media/share-{id}.jpg';share_card(ROOT/source,ROOT/share)
  page=metadata(base,snap['title'],description,filename,share)
+ style=ROOT/'assets'/id/'case.css'
+ if style.is_file():page=page.replace('</head>',f'<link rel="stylesheet" href="assets/{id}/case.css">\n</head>')
  page=page.replace('<meta charset="UTF-8">',f'<meta charset="UTF-8">\n <meta name="portfolio-project-id" content="{escaped(id)}">',1)
  page=re.sub(r'<main\b[^>]*id="project-detail"[^>]*>\s*</main>',lambda _:snap['main'],page,count=1)
  page=re.sub(r'<body[^>]*>',f'<body class="{escaped(snap["bodyClass"])}">',page,count=1)

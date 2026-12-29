@@ -31,7 +31,7 @@
       add('时间',window.formatProjectDate(project));
       add('设计内容',project.outputs?.join(' · '));
       add('工具',detail.querySelector('.project-tools'));
-      const copy = detail.querySelector('.project-reading-copy')?.textContent || project.introduction || project.description?.[0];
+      const copy = project.id === 'rolling-days' ? project.introduction : detail.querySelector('.project-reading-copy')?.textContent || project.introduction || project.description?.[0];
       if (typeof copy === 'string') add('项目概念',copy.match(/^[^。！？\n]+[。！？]?/)?.[0]);
       heading.after(facts);
     }

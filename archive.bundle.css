@@ -1819,3 +1819,5 @@ body .header {display:grid;grid-template-columns:1fr auto 1fr}
 .project-facts .project-tools .project-tool-label {font-size:var(--caption-size)}
 #project-detail .project-facts {align-items:start}
 @media(max-width:700px){.hero.is-grouped .group-total {font-size:10px}}
+
+@font-face{font-family:"Noto Sans SC";font-weight:400;font-display:swap;src:url("fonts/rolling-days-sc.woff2") format("woff2");unicode-range:U+4E1C,U+4E22,U+4E48,U+4E94,U+4EAD,U+4EC0,U+50AC,U+50FB,U+5148,U+521A,U+5348,U+53E5,U+53EB,U+53ED,U+5417,U+542C,U+5458,U+54EA,U+5587,U+5750,U+5757,U+5E3D,U+5FBD,U+5FCD,U+6015,U+6298,U+62B1,U+62DB,U+62E6,U+62FE,U+62FF,U+6361,U+6389,U+64E6,U+6627,U+6731,U+6735,U+679A,U+6DCB,U+74A7,U+7761,U+7D2F,U+7EAA,U+804A,U+80A9,U+80F3,U+818A,U+888D,U+8BBA,U+8C01,U+8D35,U+8D75,U+8DD1,U+8EBA,U+953B,U+95F7,U+964D,U+9694,U+9876,U+987A}

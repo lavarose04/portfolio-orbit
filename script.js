@@ -46,13 +46,18 @@ const uniqueHomepageItems=items.filter(item=>{
  uniqueHomepageIds.add(item.project.id);return true;
 });
 items.splice(0,items.length,...uniqueHomepageItems);
+// Keep the curated works in place and give Rolling Days its own orbit slot.
+const slope=window.portfolioProjects.find(p=>p.id==='rolling-days'&&p.showOnHomepage!==false);
+if(slope&&!items.some(item=>item.project.id===slope.id)){
+ items.push({category:slope.primaryCategory,project:slope,image:slope.image});
+}
 const clusterCenters={desktop:{brand:[-.30,-.02],ip:[0,-.02],digital:[.30,-.02],book:[-.19,.21],space:[.19,.21]},mobile:{brand:[-.27,-.16],ip:[.27,-.16],digital:[-.27,.08],book:[.27,.08],space:[0,.23]}};
 const clusterOffsets=[[-.045,-.035,-23,.67],[.045,-.015,13,.72],[-.015,.035,-5,.75],[.055,.045,27,.63],[-.065,.02,-15,.65]];
 function groupedPosition(i,mobile){
  const category=items[i].category;
  const index=items.slice(0,i).filter(item=>item.category===category).length;
  const center=clusterCenters[mobile?'mobile':'desktop'][category],offset=clusterOffsets[index];
- const count=items.filter((item,j)=>item.category===category&&(!mobile||j<mobileScatter.length)).length;
+ const count=items.filter(item=>item.category===category).length;
  if(category==='space')return [center[0]+(index===0?-1:1)*(mobile?.09:(index===0?.024:.020)),center[1],index===0?-5:5,1];
  if(category==='book'){
   const slot={'the-seventh-day':-1,'spring-equinox':0,'zhang-chun-xia':1}[items[i].project.id]??index-1;

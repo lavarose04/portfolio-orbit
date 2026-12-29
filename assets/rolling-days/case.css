@@ -1,0 +1,92 @@
+/* MY WORLD / 在情人坡打滚 */
+.rolling-detail{--grass:#225848;--rd-rule:#cbcfc5}
+.rolling-detail [hidden]{display:none!important}
+#project-detail.rolling-detail .detail-heading{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rd-visit{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--grass);border-radius:28px;padding:0 20px;min-height:44px;color:var(--grass);font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.rd-visit span,.rd-kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:550}
+.rd-visit:hover,.rd-visit:focus-visible{color:#fff;background:var(--grass)}
+.rd-story{margin:clamp(36px,5vw,84px) auto clamp(80px,10vw,160px);max-width:1600px}
+.rd-story :is(img,video){display:block;max-width:100%;object-fit:contain}
+.rd-story button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.rd-story :focus-visible{outline:2px solid var(--grass);outline-offset:4px}
+.rd-story [data-zoom]{cursor:zoom-in}
+.rd-story figure{margin:0}
+.rd-story .rd-kicker{display:block;color:var(--grass);margin-bottom:12px}
+#project-detail .rd-story h2{font-size:clamp(24px,2.05vw,38px);line-height:1.34;font-weight:600;letter-spacing:-.025em;margin:0}
+#project-detail .rd-story h3{font-size:clamp(20px,1.6vw,28px);line-height:1.4;font-weight:550;margin:24px 0 14px}
+#project-detail .rd-story p.project-reading-copy{font-size:clamp(15px,1.09vw,18px);max-width:43em;line-height:1.88;margin:0;text-wrap:pretty}
+#project-detail .rd-story p.project-reading-copy+p{margin-top:.8em}
+.rd-name{white-space:nowrap}
+.rd-opening,.rd-achievements,.rd-heading,.rd-pair{display:grid;gap:clamp(32px,4.3vw,82px);align-items:start}
+.rd-opening,.rd-achievements{grid-template-columns:minmax(0,1.75fr) minmax(325px,1fr)}
+.rd-opening{align-items:center}
+.rd-intro-copy{grid-column:2;grid-row:1}
+.rd-intro-copy h2+*{margin-top:22px!important}
+.rd-cinema{grid-area:1/1;display:flex;flex-direction:column}
+.rd-cinema video{width:100%;height:auto;aspect-ratio:16/9;background:#111}
+.rd-switch,.rd-shortcuts{display:flex;flex-wrap:wrap;gap:22px}
+.rd-switch{order:2;min-height:48px}
+.rd-story .rd-link{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--grass);font-weight:500}
+.rd-switch .rd-link{position:relative;color:#686b67}
+.rd-switch .rd-link[aria-pressed=true]{color:var(--grass)}
+.rd-switch [aria-pressed=true]:after{content:"";position:absolute;top:0;height:2px;background:currentColor;width:100%}
+.rd-link:hover,.rd-link:focus-visible,.rd-shortcuts .rd-link[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+.rd-cinema figcaption{font-size:13px;margin-top:12px;color:var(--grass)}
+.rd-chapter{border-top:1px solid var(--rd-rule);margin-top:clamp(52px,7vw,125px);padding-top:clamp(32px,4vw,72px)}
+.rd-heading{grid-template-columns:1fr 1.6fr}
+.rd-album,.rd-pair{margin-top:clamp(28px,3vw,58px)}
+.rd-photo,.rd-catalog,.rd-cinema{min-width:0}
+.rd-stage{aspect-ratio:16/9;display:grid;place-items:center;min-height:155px}
+.rd-stage .fr{width:100%;height:100%;position:relative}
+.rd-stage img#rd-frame{width:100%;height:100%;position:absolute;inset:0}
+.rd-cards{width:min(75%,390px)}
+.rd-story .rd-card{display:grid;width:100%;gap:12px;text-align:center;font-size:14px;color:var(--grass);perspective:1000px}
+.rd-flip{display:grid;transform-style:preserve-3d;transition:transform .55s ease;min-width:0}
+.rd-flip img{width:100%;height:auto;grid-area:1/1;backface-visibility:hidden;image-rendering:pixelated}
+.rd-flip img+img,.rd-card[aria-pressed=true] .rd-flip{transform:rotateY(180deg)}
+.rd-card[aria-pressed=false] .rd-back,.rd-card[aria-pressed=true] .rd-front{display:none}
+.rd-catalog{align-self:center}
+#project-detail .rd-story .rd-guide.project-reading-copy{font-size:14px;margin:0 0 12px;color:#595c55}
+.rd-icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.55vw,10px)}
+.rd-icons button{aspect-ratio:1;min-width:0;position:relative;display:grid;place-items:center;color:var(--ink);background:#204b40;transition:background .18s}
+.rd-icons button:hover,.rd-icons [aria-pressed=true]{background:#316957}
+.rd-icons [aria-pressed=true]{outline:2px solid var(--grass);outline-offset:2px}
+.rd-icons svg{width:62%;shape-rendering:crispEdges}
+.rd-hidden{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+.rd-help{padding-top:20px;min-height:105px}
+.rd-help strong{display:flex;align-items:baseline;gap:12px;font-size:18px;font-weight:600;margin-bottom:5px}
+.rd-help strong:before{content:attr(data-index);color:#686b67;font-size:12px;font-variant-numeric:tabular-nums;font-weight:450}
+.rd-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,42px)}
+.rd-pair .case-photo{aspect-ratio:8/5;overflow:hidden}
+.rd-pair img{width:100%;height:100%;object-fit:cover}
+.rd-pair .rd-link{margin-top:10px}
+.rd-remember:after{content:"↗"}
+.rd-remember[aria-pressed=true]:after{content:"↖"}
+.rd-sound{border-block:6px solid transparent;border-left:10px solid}
+.rd-listen.playing .rd-sound{width:10px;height:12px;border:0;border-inline:3px solid}
+.rd-time{font-size:12px;font-variant-numeric:tabular-nums;color:#646863}
+.rd-zoom{margin:auto;padding:0;max-width:94vw;max-height:94dvh;overflow:visible;border:none;background:transparent}
+.rd-zoom::backdrop{background:#111c18df}
+.rd-zoom img{width:auto;height:auto;max-height:80dvh;max-width:94vw}
+.rd-zoom button{position:absolute;right:0;bottom:100%;height:44px;width:44px;font-size:30px;color:white}
+@media(max-width:960px){
+ .rd-opening,.rd-heading,.rd-achievements{grid-template-columns:minmax(0,1fr);gap:24px}
+ .rd-intro-copy{grid-area:2/1}
+ .rd-cinema{grid-area:1/1}
+ .rd-catalog{width:min(100%,445px);margin:auto}
+ .rd-shortcuts{justify-content:center}
+ .rd-pair{gap:20px}
+}
+@media(max-width:700px){
+ #project-detail.rolling-detail .detail-heading{align-items:flex-start;flex-direction:column}
+ .rd-pair{grid-template-columns:1fr;gap:44px}
+ .rd-achievements{gap:14px}
+ .rd-story .rd-visit,.rd-visit{min-height:40px;padding:0 15px}
+ .rd-story .rd-link{font-size:13px}
+ .rd-story{margin-top:32px}
+ .rd-card{gap:6px}
+ .rd-icons{gap:7px}
+ .rd-help{min-height:94px}
+ #project-detail.rolling-detail .project-facts{gap:12px 20px}
+}
+@media(prefers-reduced-motion:reduce){.rd-story *,.rd-visit{transition:none!important}}

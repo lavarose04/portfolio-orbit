@@ -720,3 +720,30 @@ window.portfolioProjects.push({
     "配套字体将“天狗”二字结合为纵向图形，并参考篆字与符箓的形式，使文字与角色的神话气质保持联系。"
   ]
 });
+
+window.portfolioProjects.push({
+  "id": "rolling-days",
+  "year": 2026,
+  "month": 12,
+  "yearConfirmed": true,
+  "primaryCategory": "digital",
+  "types": [
+    "digital"
+  ],
+  "title": "在情人坡打滚",
+  "outputs": [
+    "游戏设计",
+    "3D"
+  ],
+  "tools": [
+    "threejs",
+    "javascript"
+  ],
+  "isReal": true,
+  "format": "photo",
+  "image": "assets/rolling-days/cover.webp",
+  "original": "assets/rolling-days/cover.webp",
+  "imageAlt": "穿着学士袍躺在清华情人坡上的游戏角色",
+  "introduction": "在课表排得满满的清华，留一小块可以心安理得地虚度光阴的草地。",
+  "showOnHomepage": true
+});
